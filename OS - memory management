@@ -1,0 +1,41 @@
+#include <stdio.h>
+#include <string.h>
+
+#define MAX 100
+#define SIZE 1000
+
+char stack[MAX][SIZE];
+int top = -1;
+
+void push(char text[]) {
+    if (top == MAX - 1) return;
+    strcpy(stack[++top], text);
+}
+
+void pop(char text[]) {
+    if (top == -1) return;
+    strcpy(text, stack[top--]);
+}
+
+int main() {
+    char current[SIZE] = "", newText[SIZE];
+    int ch;
+
+    while (1) {
+        printf("\n1.Insert 2.Undo 3.Exit\n");
+        scanf("%d", &ch); getchar();
+
+        if (ch == 1) {
+            fgets(newText, SIZE, stdin);
+            newText[strcspn(newText,"\n")] = 0;
+            push(current);
+            strcpy(current, newText);
+        }
+        else if (ch == 2) {
+            pop(current);
+        }
+        else break;
+
+        printf("Text: %s\n", current);
+    }
+}
